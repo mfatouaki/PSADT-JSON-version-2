@@ -90,4 +90,3 @@ Package the complete application folder with Microsoft’s Win32 Content Prep To
 
 The wrapper does not download installers or publish to Intune. Use approved files and validate application behavior in your test group. The `publisher` field is display metadata; it does not verify the installer’s signing certificate.
 
-*Mehdi FATOUAKI — PSADT JSON, version 2*
