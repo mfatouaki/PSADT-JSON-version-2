@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "deployMode": "Silent",
+  "app": {
+    "name": "Notepad++",
+    "publisher": "Notepad++",
+    "version": "8.8.8",
+    "architecture": "x64",
+    "context": "system"
+  },
+  "install": [{
+    "type": "exe",
+    "file": "notepad-plus-plus.exe",
+    "arguments": "/S",
+    "sha256": ""
+  }],
+  "uninstall": [{
+    "type": "exe",
+    "file": "%ProgramFiles%\\Notepad++\\uninstall.exe",
+    "arguments": "/S"
+  }],
+  "detection": [{"type":"file","path":"%ProgramFiles%\\Notepad++\\notepad++.exe","minVersion":"8.8.8"}],
+  "closeProcesses": ["notepad++"],
+  "successExitCodes": [0],
+  "rebootExitCodes": [1641, 3010]
+}

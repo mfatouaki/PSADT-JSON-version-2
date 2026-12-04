@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "deployMode": "Silent",
+  "app": {
+    "name": "7-Zip",
+    "publisher": "Igor Pavlov",
+    "version": "25.01",
+    "architecture": "x64",
+    "context": "system"
+  },
+  "install": [{
+    "type": "msi",
+    "file": "7zip.msi",
+    "arguments": "/qn /norestart",
+    "sha256": ""
+  }],
+  "uninstall": [{
+    "type": "msi",
+    "file": "7zip.msi",
+    "arguments": "/qn /norestart"
+  }],
+  "repair": [{
+    "type": "msi",
+    "file": "7zip.msi",
+    "arguments": "/qn /norestart"
+  }],
+  "detection": [{"type":"file","path":"%ProgramFiles%\\7-Zip\\7z.exe","minVersion":"25.01"}],
+  "closeProcesses": [],
+  "successExitCodes": [0],
+  "rebootExitCodes": [1641, 3010]
+}

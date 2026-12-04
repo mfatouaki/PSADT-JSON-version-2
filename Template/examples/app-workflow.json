@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "app": { "name": "Internal Business App", "publisher": "Your company", "version": "2.0.0", "architecture": "x64", "context": "system" },
+  "deployMode": "Silent",
+  "closeProcesses": ["BusinessApp"],
+  "prerequisites": [
+    {
+      "type": "exe",
+      "file": "Prerequisites/vc_redist.x64.exe",
+      "arguments": "/install /quiet /norestart",
+      "detect": { "type": "registry", "path": "HKLM:\\SOFTWARE\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x64", "valueName": "Installed", "equals": "1" }
+    }
+  ],
+  "beforeInstall": [
+    { "type": "service", "name": "BusinessAppService", "operation": "Stop", "when": { "type": "file", "path": "%ProgramFiles%\\YourCompany\\BusinessApp\\BusinessApp.exe" } }
+  ],
+  "install": [
+    { "type": "msi", "file": "BusinessApp.msi", "arguments": "/qn /norestart", "transforms": ["BusinessApp.mst"] },
+    { "type": "msp", "file": "BusinessApp-update.msp", "arguments": "/qn /norestart" }
+  ],
+  "afterInstall": [
+    { "type": "createDirectory", "path": "%ProgramData%\\YourCompany\\BusinessApp" },
+    { "type": "writeFile", "path": "%ProgramData%\\YourCompany\\BusinessApp\\settings.json", "content": "{\"server\":\"https://server.example.invalid\",\"autoUpdate\":false}", "overwrite": true },
+    { "type": "setRegistry", "path": "HKLM:\\SOFTWARE\\YourCompany\\BusinessApp", "name": "Configured", "value": 1, "valueType": "DWord" },
+    { "type": "service", "name": "BusinessAppService", "operation": "Start", "startupType": "Automatic" }
+  ],
+  "uninstall": [
+    { "type": "msi", "productCode": "{11111111-2222-3333-4444-555555555555}", "arguments": "/qn /norestart" }
+  ],
+  "afterUninstall": [
+    { "type": "removeRegistryValue", "path": "HKLM:\\SOFTWARE\\YourCompany\\BusinessApp", "name": "Configured" },
+    { "type": "removeFile", "path": "%ProgramData%\\YourCompany\\BusinessApp\\settings.json" }
+  ],
+  "repair": [
+    { "type": "msi", "productCode": "{11111111-2222-3333-4444-555555555555}", "arguments": "/qn /norestart" }
+  ],
+  "detection": [
+    { "type": "file", "path": "%ProgramFiles%\\YourCompany\\BusinessApp\\BusinessApp.exe", "minVersion": "2.0.0" },
+    { "type": "registry", "path": "HKLM:\\SOFTWARE\\YourCompany\\BusinessApp", "valueName": "Configured", "equals": "1" }
+  ],
+  "successExitCodes": [0],
+  "rebootExitCodes": [1641, 3010]
+}

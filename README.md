@@ -4,6 +4,8 @@
 
 The engine uses PSAppDeployToolkit to run the steps defined in `app.json`: installation, prerequisites, application closure, configuration and uninstallation. It runs on Windows with PowerShell 5.1. PSADT is included in the ZIP.
 
+The `Template` folder holds the readable source of the JSON engine (everything except the PSADT toolkit itself). The ZIP is the complete package, ready to use.
+
 ## Prepare an application
 
 Extract the ZIP to a short path, such as `C:\Packages`. Copy the complete template folder for each new application and retain the toolkit’s folder structure.
